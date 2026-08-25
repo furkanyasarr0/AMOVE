@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "AMOVE - Fare Kısayolları ve Dairesel Menü",
+  "version": "1.0.0",
+  "description": "Vivaldi tarzı akıcı fare çizim jestleri (Mouse Gestures) ve özelleştirilebilir dairesel kısayol menüsü (Radial / Pie Menu).",
+  "author": "Furkan Yaşar",
+  "homepage_url": "https://github.com/furkanyasarr0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "sessions"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/actions.js",
+        "content/gesture-canvas.js",
+        "content/radial-menu.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

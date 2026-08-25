@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMOVE Fare Kısayolları</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-logo">
+        <img src="../icons/icon-32.png" alt="AMOVE Logo" width="24" height="24">
+        <span class="app-title">AMOVE</span>
+      </div>
+      <label class="toggle-switch main-toggle">
+        <input type="checkbox" id="toggle-enabled">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Mode Selector -->
+    <section class="section-card">
+      <div class="section-title">Çalışma Modu</div>
+      <div class="mode-options">
+        <label class="mode-card" data-mode="hybrid">
+          <input type="radio" name="app-mode" value="hybrid">
+          <div class="mode-content">
+            <span class="mode-icon">⚡</span>
+            <div class="mode-info">
+              <span class="mode-name">Hibrit Mod</span>
+              <span class="mode-desc">Kaydırınca Jest, Bekleyince Dairesel Menü</span>
+            </div>
+          </div>
+        </label>
+
+        <label class="mode-card" data-mode="gesture_only">
+          <input type="radio" name="app-mode" value="gesture_only">
+          <div class="mode-content">
+            <span class="mode-icon">✏️</span>
+            <div class="mode-info">
+              <span class="mode-name">Yalnızca Çizim Jestleri</span>
+              <span class="mode-desc">Vivaldi stili pürüzsüz fare hareketleri</span>
+            </div>
+          </div>
+        </label>
+
+        <label class="mode-card" data-mode="radial_only">
+          <input type="radio" name="app-mode" value="radial_only">
+          <div class="mode-content">
+            <span class="mode-icon">🎯</span>
+            <div class="mode-info">
+              <span class="mode-name">Yalnızca Dairesel Menü</span>
+              <span class="mode-desc">Sağ tuşla açılan dairesel kısayol çarkı</span>
+            </div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Quick Features -->
+    <section class="section-card">
+      <div class="setting-row">
+        <div class="row-info">
+          <span class="row-label">Çizim İzi ve Oklar</span>
+          <span class="row-sub">Jest yaparken canlı görsel geri bildirim</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-trail">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="row-info">
+          <span class="row-label">Tetikleyici Tuş</span>
+          <span class="row-sub">Jest ve menüyü başlatan tuş</span>
+        </div>
+        <select id="select-trigger" class="custom-select">
+          <option value="2">Sağ Tık</option>
+          <option value="1">Orta Tuş (Tekerlek)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Footer Actions -->
+    <footer class="popup-footer">
+      <button id="btn-open-options" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Tüm Kısayolları ve Ayarları Özelleştir
+      </button>
+      <div class="popup-dev">
+        <span>Geliştirici: <strong>Furkan Yaşar</strong></span>
+        <a href="https://github.com/furkanyasarr0" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

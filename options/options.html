@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMOVE - Kontrol Paneli & Ayarlar</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <img src="../icons/icon-48.png" alt="AMOVE Logo" width="36" height="36">
+            <div class="logo-glow"></div>
+          </div>
+          <div class="brand-meta">
+            <span class="brand-title">AMOVE</span>
+            <span class="brand-tag">Fare Kısayolları & Menü</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-list">
+          <button class="nav-btn" data-tab="tab-radial">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 12l7-7"/></svg>
+            </span>
+            <div class="nav-text">
+              <span class="nav-label">Dairesel Menü</span>
+              <span class="nav-sub">Radial / Pie Menu</span>
+            </div>
+            <span class="nav-badge" id="badge-radial-count">8</span>
+          </button>
+
+          <button class="nav-btn active" data-tab="tab-gestures">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </span>
+            <div class="nav-text">
+              <span class="nav-label">Çizim Jestleri</span>
+              <span class="nav-sub">Vivaldi Stili Hareketler</span>
+            </div>
+            <span class="nav-badge" id="badge-gestures-count">11</span>
+          </button>
+
+          <button class="nav-btn" data-tab="tab-settings">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <div class="nav-text">
+              <span class="nav-label">Görünüm & Ayarlar</span>
+              <span class="nav-sub">Renkler, Süreler, Mod</span>
+            </div>
+          </button>
+
+          <button class="nav-btn" data-tab="tab-advanced">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div class="nav-text">
+              <span class="nav-label">Kara Liste & Profil</span>
+              <span class="nav-sub">Yedekleme & Aktarma</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator-box">
+          <span class="pulse-dot"></span>
+          <span class="status-text">Eklenti Aktif ve Çalışıyor</span>
+        </div>
+        <button id="btn-reset-defaults" class="btn-sidebar-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Varsayılanlara Sıfırla
+        </button>
+        <div class="dev-attribution">
+          <div class="dev-info">
+            <span class="dev-label">Geliştirici</span>
+            <span class="dev-name">Furkan Yaşar</span>
+          </div>
+          <a href="https://github.com/furkanyasarr0" target="_blank" rel="noopener noreferrer" class="dev-link" title="GitHub Profili">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>furkanyasarr0</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-body">
+      <!-- Top Sticky Header -->
+      <header class="top-nav-bar">
+        <div class="header-titles">
+          <h1 id="page-title">Dairesel Menü (Radial / Pie Menu)</h1>
+          <p id="page-subtitle">Sağ fare tuşuna basılı tuttuğunuzda imleç etrafında açılan akıllı kısayol çarkı</p>
+        </div>
+        <div class="header-right-actions">
+          <div id="save-status" class="save-toast">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Değişiklikler Kaydedildi</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-wrapper">
+        <!-- TAB 1: Dairesel Menü -->
+        <section id="tab-radial" class="tab-pane">
+          <!-- Top Controls Banner -->
+          <div class="hero-card">
+            <div class="hero-content">
+              <h2>Dairesel Kısayol Menüsü Yapılandırması</h2>
+              <p>Menü dilimlerini, renklerini, ikonlarını ve tetiklenecek eylemleri buradan özelleştirin.</p>
+            </div>
+            <div class="hero-actions">
+              <div class="preset-pill-group">
+                <span class="pill-label">Hazır Şablonlar:</span>
+                <button class="pill-btn" data-preset="4">4 Dilim</button>
+                <button class="pill-btn" data-preset="6">6 Dilim</button>
+                <button class="pill-btn active" data-preset="8">8 Dilim (Önerilen)</button>
+              </div>
+              <button id="btn-add-radial-slice" class="btn btn-gradient">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Yeni Dilim Ekle
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Column: Interactive Preview + Slice Editor -->
+          <div class="radial-grid-layout">
+            <!-- Left: Interactive Live Preview -->
+            <div class="card preview-glass-card">
+              <div class="card-header">
+                <div class="header-info">
+                  <h3>Canlı Menü Önizlemesi</h3>
+                  <span class="subtext">Dilimlerin üzerine gelerek etkileşimi test edin</span>
+                </div>
+              </div>
+
+              <div class="radial-interactive-stage">
+                <div id="radial-preview-stage"></div>
+                <div class="stage-info-pill" id="stage-hover-info">
+                  <span class="hover-icon">🎯</span>
+                  <span class="hover-label">Dilimin üzerine gelin</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Slices Manager -->
+            <div class="card slices-manager-card">
+              <div class="card-header">
+                <div class="header-info">
+                  <h3>Menü Dilimleri (<span id="slice-count-label">8</span>)</h3>
+                  <span class="subtext">Her dilim için etiket, eylem ve renk belirleyin</span>
+                </div>
+              </div>
+
+              <div id="radial-slices-list" class="modern-slices-container">
+                <!-- Dynamically Populated -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Çizim Jestleri -->
+        <section id="tab-gestures" class="tab-pane active">
+          <div class="hero-card">
+            <div class="hero-content">
+              <h2>Vivaldi Tarzı Çizim Jestleri (Mouse Gestures)</h2>
+              <p>Sağ tuşa basılı tutup fareyi sürükleyerek yön okları eşliğinde anında komut çalıştırın.</p>
+            </div>
+            <button id="btn-show-add-gesture" class="btn btn-gradient">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Yeni Jest Kaydet
+            </button>
+          </div>
+
+          <!-- Add Gesture Interactive Drawer -->
+          <div id="add-gesture-panel" class="card add-gesture-drawer hidden">
+            <div class="drawer-header">
+              <div class="drawer-title">
+                <h3>Canlı Çizim Pedi ile Jest Oluştur</h3>
+                <span>Aşağıdaki kutuda farenizin <strong>Sol Tuşuna</strong> basılı tutarak çizim yapın.</span>
+              </div>
+              <button id="btn-close-add-gesture" class="btn-close-icon">&times;</button>
+            </div>
+
+            <div class="drawer-grid">
+              <div class="pad-box">
+                <canvas id="recorder-canvas" width="320" height="200"></canvas>
+                <div class="pad-badge">
+                  <span class="pad-badge-label">Algılanan Hareket:</span>
+                  <span id="recorded-arrows" class="pad-arrows">-</span>
+                  <span id="recorded-gesture-code" class="pad-code"></span>
+                </div>
+              </div>
+
+              <div class="drawer-form">
+                <div class="form-field">
+                  <label>Hareket Kodu (U: Yukarı, D: Aşağı, L: Sol, R: Sağ)</label>
+                  <input type="text" id="input-gesture-code" class="form-input" placeholder="Örn: DR veya LR" maxlength="6">
+                </div>
+
+                <div class="form-field">
+                  <label>Tetiklenecek Eylem</label>
+                  <select id="select-gesture-action" class="form-input custom-select-input"></select>
+                </div>
+
+                <div class="drawer-actions">
+                  <button id="btn-save-new-gesture" class="btn btn-primary" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Jesti Kaydet
+                  </button>
+                  <button id="btn-clear-recording" class="btn btn-secondary">Çizimi Temizle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gestures Table Card -->
+          <div class="card gestures-modern-card">
+            <div class="card-header">
+              <div class="header-info">
+                <h3>Tanımlı Jestler (<span id="gestures-count-label">11</span>)</h3>
+                <span class="subtext">Mevcut jestlerin eylemlerini anında değiştirebilir veya silebilirsiniz</span>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="modern-table">
+                <thead>
+                  <tr>
+                    <th style="width: 140px;">Çizim Kodu</th>
+                    <th style="width: 150px;">Yön Okları</th>
+                    <th>Tetiklenen Eylem</th>
+                    <th style="width: 130px;">Kategori</th>
+                    <th style="width: 70px; text-align: right;">Sil</th>
+                  </tr>
+                </thead>
+                <tbody id="gestures-table-body">
+                  <!-- Dynamically Populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Görünüm & Davranış -->
+        <section id="tab-settings" class="tab-pane">
+          <div class="settings-grid">
+            <!-- Left Column: Core Behavior -->
+            <div class="card setting-box">
+              <div class="box-title">
+                <span class="box-icon">⚡</span>
+                <h3>Çalışma & Tetikleme Modu</h3>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Eklenti Modu</strong>
+                  <span>Hangi kontrol mekanizmasının aktif olacağını seçin.</span>
+                </div>
+                <select id="setting-mode" class="form-input form-input-pill">
+                  <option value="hybrid">⚡ Hibrit Mod (Kaydırınca Jest, Bekleyince Menü)</option>
+                  <option value="gesture_only">✏️ Yalnızca Çizim Jestleri (Vivaldi Stili)</option>
+                  <option value="radial_only">🎯 Yalnızca Dairesel Menü (Radial Pie)</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Tetikleyici Fare Tuşu</strong>
+                  <span>Jest çizimi ve menüyü başlatan ana düğme.</span>
+                </div>
+                <select id="setting-trigger-btn" class="form-input form-input-pill">
+                  <option value="2">Sağ Fare Tuşu (Önerilen)</option>
+                  <option value="1">Orta Tuş (Tekerlek Tıklaması)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right Column: Gesture Trail Style -->
+            <div class="card setting-box">
+              <div class="box-title">
+                <span class="box-icon">🎨</span>
+                <h3>Vivaldi Çizim İzi Görünümü</h3>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Çizgi Rengi</strong>
+                  <span>Fare sürüklenirken çizilen neon izin rengi.</span>
+                </div>
+                <div class="color-picker-wrap">
+                  <input type="color" id="setting-trail-color" class="custom-color-picker" value="#6366f1">
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Çizgi Kalınlığı</strong>
+                  <span>Çizim çizgisinin piksel kalınlığı.</span>
+                </div>
+                <div class="slider-group">
+                  <input type="range" id="setting-trail-width" min="2" max="10" step="1" value="4">
+                  <span id="val-trail-width" class="slider-val">4px</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Canlı Yön Okları & İpucu Kutusu</strong>
+                  <span>Çizim anında imlecin yanında okları ve eylem adını göster.</span>
+                </div>
+                <label class="modern-toggle">
+                  <input type="checkbox" id="setting-show-tooltip" checked>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Full Width: Radial Timing -->
+            <div class="card setting-box full-col">
+              <div class="box-title">
+                <span class="box-icon">⏱️</span>
+                <h3>Dairesel Menü Süre & Boyut Ayarları</h3>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Uzun Basma Gecikmesi (Long-Press Timeout)</strong>
+                  <span>Sağ tuşa basıldığında dairesel menünün açılması için gereken bekleme süresi.</span>
+                </div>
+                <div class="slider-group">
+                  <input type="range" id="setting-radial-delay" min="150" max="600" step="20" value="260">
+                  <span id="val-radial-delay" class="slider-val">260 ms</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Menü Yarıçapı (Boyut)</strong>
+                  <span>Dairesel menü tekerleğinin ekran boyutu.</span>
+                </div>
+                <div class="slider-group">
+                  <input type="range" id="setting-radial-radius" min="100" max="180" step="5" value="130">
+                  <span id="val-radial-radius" class="slider-val">130 px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Kara Liste & Yedekleme -->
+        <section id="tab-advanced" class="tab-pane">
+          <div class="settings-grid">
+            <div class="card setting-box">
+              <div class="box-title">
+                <span class="box-icon">🚫</span>
+                <h3>Devre Dışı Bırakılacak Siteler (Kara Liste)</h3>
+              </div>
+              <p class="box-sub">Bu adreslerle başlayan sayfalarda fare jestleri ve dairesel menü çalışmaz (Her satıra bir adres yazın):</p>
+              <textarea id="setting-blacklist" class="form-textarea" rows="6" placeholder="https://banka.com&#10;https://example.com"></textarea>
+              <button id="btn-save-blacklist" class="btn btn-primary btn-sm" style="margin-top: 12px; align-self: flex-start;">
+                Kara Listeyi Kaydet
+              </button>
+            </div>
+
+            <div class="card setting-box">
+              <div class="box-title">
+                <span class="box-icon">💾</span>
+                <h3>Profil Yedekleme ve Aktarma</h3>
+              </div>
+              <p class="box-sub">Özelleştirilmiş tüm jestlerinizi, dilimlerinizi ve ayarlarınızı tek tıkla JSON olarak dışa aktarabilir veya geri yükleyebilirsiniz.</p>
+              <div class="backup-actions">
+                <button id="btn-export-config" class="btn btn-gradient">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Yapılandırmayı İndir (JSON)
+                </button>
+                <label class="btn btn-secondary file-label-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  JSON Yedeği Yükle
+                  <input type="file" id="input-import-config" accept=".json" style="display: none;">
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../content/actions.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
