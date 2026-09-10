@@ -30,6 +30,9 @@
   - Sağ fare tuşuna basılı tuttuğunuzda imlecinizin etrafında açılan pürüzsüz ve dairesel bir kısayol çarkı.
   - Cam efekti (*Glassmorphism*), SVG ikonlar ve etiketlerle hızlı seçim.
   - Dilim üzerine gelip fareyi bıraktığınızda atanmış eylem anında çalışır.
+- 🔗 **Bağlamsal Link & Video Kısayolları (Contextual Actions):**
+  - İmleç bir linkin üzerindeyken: **Linki Arka Planda Aç**, **Yeni Sekmede Aç**, **Gizli Pencerede Aç**, **Link Adresini Kopyala**.
+  - İmleç bir video/medyanın üzerindeyken: **Medyayı Arka Planda/Yeni Sekmede Aç**, **Resim İçinde Resim (PiP)**, **Oynat/Duraklat**, **Sesi Kapat/Aç**, **Tam Ekran**, **Medya URL'sini Kopyala**.
 - ⚡ **Üç Farklı Çalışma Modu:**
   - **Hibrit Mod:** Fareyi kaydırırsanız jest çizimi, basılı tutarsanız dairesel menü açılır.
   - **Yalnızca Çizim Jestleri:** Klasik Vivaldi jest deneyimi.

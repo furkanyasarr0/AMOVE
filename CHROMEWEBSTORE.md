@@ -30,6 +30,10 @@ AMOVE, web tarayıcınızda gezinirken fare hareketleriyle tüm tarayıcı komut
   - Cam efekti (Glassmorphism), renkli SVG ikonlar ve etiketlerle hızlı seçim.
   - Dilim üzerine gelip fareyi bıraktığınızda atanmış eylem anında çalışır.
 
+- 🔗 **Bağlamsal Link & Video Kısayolları (Contextual Actions):**
+  - İmleç bir link üzerindeyken linki arka planda açma, yeni sekmede açma, gizli pencerede açma veya linki panoya kopyalama.
+  - İmleç bir video veya medya üzerindeyken medyayı yeni sekmede/arka planda açma, PiP (Resim içinde resim) moduna alma, duraklatma/oynatma, sessize alma ve medya linkini kopyalama.
+
 - ⚙️ **Üç Farklı Çalışma Modu:**
   - **Hibrit Mod:** Fareyi kaydırırsanız jest çizimi, hareketsiz basılı tutarsanız dairesel menü açılır.
   - **Yalnızca Çizim Jestleri:** Klasik Vivaldi jest deneyimi.

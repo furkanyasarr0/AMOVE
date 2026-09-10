@@ -16,8 +16,10 @@ const DEFAULT_CONFIG = {
   gestureShowArrow: true,
   gestureShowTooltip: true,
   radialLongPressMs: 260,
-  radialRadius: 130,
+  radialRadius: 140,
   radialTheme: 'dark',
+  radialEffectsEnabled: true,
+  radialSoundEnabled: true,
   gestures: [
     { gesture: 'L', name: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left' },
     { gesture: 'R', name: 'İleri Git', action: 'NAV_FORWARD', icon: 'arrow-right' },
@@ -29,17 +31,52 @@ const DEFAULT_CONFIG = {
     { gesture: 'UL', name: 'Önceki Sekmeye Geç', action: 'TAB_PREV', icon: 'chevron-left' },
     { gesture: 'UR', name: 'Sonraki Sekmeye Geç', action: 'TAB_NEXT', icon: 'chevron-right' },
     { gesture: 'RL', name: 'Kapatılan Sekmeyi Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw' },
-    { gesture: 'LR', name: 'Sekmeyi Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy' }
+    { gesture: 'LR', name: 'Sekmeyi Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy' },
+    { gesture: 'RD', name: 'Linki Arka Planda Aç', action: 'LINK_OPEN_BG', icon: 'external-link' }
+  ],
+  radialPages: [
+    {
+      id: 'page-1',
+      name: 'Sekmeler & Gezinme',
+      items: [
+        { id: 1, label: 'Yeni Sekme', action: 'TAB_NEW', icon: 'plus', color: '#3b82f6' },
+        { id: 2, label: 'Kapatılanı Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw', color: '#10b981' },
+        { id: 3, label: 'İleri Git', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
+        { id: 4, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+        { id: 5, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
+        { id: 6, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
+        { id: 7, label: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
+        { id: 8, label: 'Sayfa Başı', action: 'SCROLL_TOP', icon: 'chevrons-up', color: '#06b6d4' }
+      ]
+    },
+    {
+      id: 'page-2',
+      name: 'Bağlantı & Medya',
+      items: [
+        { id: 101, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+        { id: 102, label: 'Link Yeni Sekme', action: 'LINK_OPEN_NEW_TAB', icon: 'external-link', color: '#3b82f6' },
+        { id: 103, label: 'Link Kopyala', action: 'LINK_COPY', icon: 'link', color: '#8b5cf6' },
+        { id: 104, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#a855f7' },
+        { id: 105, label: 'Video PiP', action: 'VIDEO_PIP', icon: 'airplay', color: '#ec4899' },
+        { id: 106, label: 'Oynat/Duraklat', action: 'VIDEO_PLAY_PAUSE', icon: 'play-circle', color: '#f43f5e' },
+        { id: 107, label: 'Tam Ekran', action: 'FULLSCREEN', icon: 'maximize', color: '#10b981' },
+        { id: 108, label: 'Sayfa Sonu', action: 'SCROLL_BOTTOM', icon: 'chevrons-down', color: '#14b8a6' }
+      ]
+    }
   ],
   radialItems: [
     { id: 1, label: 'Yeni Sekme', action: 'TAB_NEW', icon: 'plus', color: '#3b82f6' },
     { id: 2, label: 'Kapatılanı Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw', color: '#10b981' },
-    { id: 3, label: 'İleri', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
-    { id: 4, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
-    { id: 5, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
-    { id: 6, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#8b5cf6' },
-    { id: 7, label: 'Geri', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
-    { id: 8, label: 'Yukarı Kaydır', action: 'SCROLL_TOP', icon: 'arrow-up', color: '#06b6d4' }
+    { id: 3, label: 'İleri Git', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
+    { id: 4, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+    { id: 5, label: 'Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy', color: '#a855f7' },
+    { id: 6, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
+    { id: 7, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
+    { id: 8, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#8b5cf6' },
+    { id: 9, label: 'Video PiP', action: 'VIDEO_PIP', icon: 'airplay', color: '#ec4899' },
+    { id: 10, label: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
+    { id: 11, label: 'Sayfa Başı', action: 'SCROLL_TOP', icon: 'chevrons-up', color: '#06b6d4' },
+    { id: 12, label: 'Sayfa Sonu', action: 'SCROLL_BOTTOM', icon: 'chevrons-down', color: '#14b8a6' }
   ],
   blacklist: [
     'chrome://',
@@ -56,6 +93,19 @@ chrome.runtime.onInstalled.addListener(async () => {
     await chrome.storage.sync.set(DEFAULT_CONFIG);
   } else {
     const merged = { ...DEFAULT_CONFIG, ...current };
+    // Ensure LINK_OPEN_BG is present in gestures
+    if (!merged.gestures.some(g => g.action === 'LINK_OPEN_BG')) {
+      merged.gestures.push({ gesture: 'RD', name: 'Linki Arka Planda Aç', action: 'LINK_OPEN_BG', icon: 'external-link' });
+    }
+    // Ensure radialPages has LINK_OPEN_BG
+    if (!merged.radialPages || merged.radialPages.length === 0) {
+      merged.radialPages = DEFAULT_CONFIG.radialPages;
+    } else {
+      const p1 = merged.radialPages[0];
+      if (p1 && p1.items && !p1.items.some(i => i.action === 'LINK_OPEN_BG')) {
+        p1.items.push({ id: 99, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' });
+      }
+    }
     await chrome.storage.sync.set(merged);
   }
 
@@ -94,7 +144,7 @@ async function injectIntoOpenTabs() {
 // Handle incoming action execution requests from content scripts
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message && message.type === 'EXECUTE_ACTION') {
-    handleAction(message.action, sender.tab)
+    handleAction(message.action, sender.tab, message.contextData)
       .then((res) => sendResponse({ success: true, result: res }))
       .catch((err) => {
         console.error('Error executing action:', message.action, err);
@@ -115,12 +165,101 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 /**
  * Executes browser-level action
  */
-async function handleAction(actionType, senderTab) {
+async function handleAction(actionType, senderTab, contextData = {}) {
   let [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!activeTab && senderTab) activeTab = senderTab;
   if (!activeTab) return;
 
   switch (actionType) {
+    // Contextual Link & Media Actions
+    case 'LINK_OPEN_BG': {
+      if (contextData && contextData.linkUrl && typeof contextData.linkUrl === 'string') {
+        const targetWindowId = (senderTab && senderTab.windowId) ? senderTab.windowId : activeTab.windowId;
+        const senderTabId = (senderTab && senderTab.id) ? senderTab.id : activeTab.id;
+        const targetIndex = (senderTab && typeof senderTab.index === 'number') ? senderTab.index + 1 : activeTab.index + 1;
+
+        await chrome.tabs.create({
+          url: contextData.linkUrl,
+          active: false,
+          windowId: targetWindowId,
+          index: targetIndex
+        });
+
+        // Force current tab to stay active and retain focus
+        if (senderTabId) {
+          try {
+            await chrome.tabs.update(senderTabId, { active: true });
+          } catch (e) {
+            // Tab might be in background state already
+          }
+        }
+      }
+      break;
+    }
+    case 'LINK_OPEN_NEW_TAB': {
+      if (contextData && contextData.linkUrl && typeof contextData.linkUrl === 'string') {
+        const targetWindowId = (senderTab && senderTab.windowId) ? senderTab.windowId : activeTab.windowId;
+        const targetIndex = (senderTab && typeof senderTab.index === 'number') ? senderTab.index + 1 : activeTab.index + 1;
+        await chrome.tabs.create({
+          url: contextData.linkUrl,
+          active: true,
+          windowId: targetWindowId,
+          index: targetIndex
+        });
+      }
+      break;
+    }
+    case 'LINK_OPEN_WINDOW': {
+      if (contextData && contextData.linkUrl && typeof contextData.linkUrl === 'string') {
+        await chrome.windows.create({
+          url: contextData.linkUrl
+        });
+      }
+      break;
+    }
+    case 'LINK_OPEN_INCOGNITO': {
+      if (contextData && contextData.linkUrl && typeof contextData.linkUrl === 'string') {
+        await chrome.windows.create({
+          url: contextData.linkUrl,
+          incognito: true
+        });
+      }
+      break;
+    }
+    case 'MEDIA_OPEN_BG': {
+      if (contextData && contextData.mediaUrl && typeof contextData.mediaUrl === 'string') {
+        const targetWindowId = (senderTab && senderTab.windowId) ? senderTab.windowId : activeTab.windowId;
+        const senderTabId = (senderTab && senderTab.id) ? senderTab.id : activeTab.id;
+        const targetIndex = (senderTab && typeof senderTab.index === 'number') ? senderTab.index + 1 : activeTab.index + 1;
+
+        await chrome.tabs.create({
+          url: contextData.mediaUrl,
+          active: false,
+          windowId: targetWindowId,
+          index: targetIndex
+        });
+
+        if (senderTabId) {
+          try {
+            await chrome.tabs.update(senderTabId, { active: true });
+          } catch (e) {
+            // Tab already active
+          }
+        }
+      }
+      break;
+    }
+    case 'MEDIA_OPEN_NEW_TAB': {
+      if (contextData && contextData.mediaUrl) {
+        await chrome.tabs.create({
+          url: contextData.mediaUrl,
+          active: true,
+          index: activeTab.index + 1
+        });
+      }
+      break;
+    }
+
     case 'TAB_CLOSE': {
       await chrome.tabs.remove(activeTab.id);
       break;

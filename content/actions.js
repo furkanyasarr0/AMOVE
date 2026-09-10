@@ -14,7 +14,7 @@ const DEFAULT_CONFIG = {
   gestureShowArrow: true,
   gestureShowTooltip: true,
   radialLongPressMs: 260, // ms to open radial menu when holding still
-  radialRadius: 130, // px
+  radialRadius: 140, // px
   radialTheme: 'dark', // 'dark' | 'light' | 'auto'
   gestures: [
     { gesture: 'L', name: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left' },
@@ -27,17 +27,52 @@ const DEFAULT_CONFIG = {
     { gesture: 'UL', name: 'Önceki Sekmeye Geç', action: 'TAB_PREV', icon: 'chevron-left' },
     { gesture: 'UR', name: 'Sonraki Sekmeye Geç', action: 'TAB_NEXT', icon: 'chevron-right' },
     { gesture: 'RL', name: 'Kapatılan Sekmeyi Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw' },
-    { gesture: 'LR', name: 'Sekmeyi Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy' }
+    { gesture: 'LR', name: 'Sekmeyi Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy' },
+    { gesture: 'RD', name: 'Linki Arka Planda Aç', action: 'LINK_OPEN_BG', icon: 'external-link' }
+  ],
+  radialPages: [
+    {
+      id: 'page-1',
+      name: 'Sekmeler & Gezinme',
+      items: [
+        { id: 1, label: 'Yeni Sekme', action: 'TAB_NEW', icon: 'plus', color: '#3b82f6' },
+        { id: 2, label: 'Kapatılanı Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw', color: '#10b981' },
+        { id: 3, label: 'İleri Git', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
+        { id: 4, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+        { id: 5, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
+        { id: 6, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
+        { id: 7, label: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
+        { id: 8, label: 'Sayfa Başı', action: 'SCROLL_TOP', icon: 'chevrons-up', color: '#06b6d4' }
+      ]
+    },
+    {
+      id: 'page-2',
+      name: 'Bağlantı & Medya',
+      items: [
+        { id: 101, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+        { id: 102, label: 'Link Yeni Sekme', action: 'LINK_OPEN_NEW_TAB', icon: 'external-link', color: '#3b82f6' },
+        { id: 103, label: 'Link Kopyala', action: 'LINK_COPY', icon: 'link', color: '#8b5cf6' },
+        { id: 104, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#a855f7' },
+        { id: 105, label: 'Video PiP', action: 'VIDEO_PIP', icon: 'airplay', color: '#ec4899' },
+        { id: 106, label: 'Oynat/Duraklat', action: 'VIDEO_PLAY_PAUSE', icon: 'play-circle', color: '#f43f5e' },
+        { id: 107, label: 'Tam Ekran', action: 'FULLSCREEN', icon: 'maximize', color: '#10b981' },
+        { id: 108, label: 'Sayfa Sonu', action: 'SCROLL_BOTTOM', icon: 'chevrons-down', color: '#14b8a6' }
+      ]
+    }
   ],
   radialItems: [
     { id: 1, label: 'Yeni Sekme', action: 'TAB_NEW', icon: 'plus', color: '#3b82f6' },
     { id: 2, label: 'Kapatılanı Aç', action: 'TAB_REOPEN', icon: 'rotate-ccw', color: '#10b981' },
-    { id: 3, label: 'İleri', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
-    { id: 4, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
-    { id: 5, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
-    { id: 6, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#8b5cf6' },
-    { id: 7, label: 'Geri', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
-    { id: 8, label: 'Yukarı Kaydır', action: 'SCROLL_TOP', icon: 'arrow-up', color: '#06b6d4' }
+    { id: 3, label: 'İleri Git', action: 'NAV_FORWARD', icon: 'arrow-right', color: '#6366f1' },
+    { id: 4, label: 'Link Arka Plan', action: 'LINK_OPEN_BG', icon: 'external-link', color: '#38bdf8' },
+    { id: 5, label: 'Çoğalt', action: 'TAB_DUPLICATE', icon: 'copy', color: '#a855f7' },
+    { id: 6, label: 'Kapat', action: 'TAB_CLOSE', icon: 'x', color: '#ef4444' },
+    { id: 7, label: 'Yenile', action: 'TAB_RELOAD', icon: 'refresh-cw', color: '#f59e0b' },
+    { id: 8, label: 'URL Kopyala', action: 'COPY_URL', icon: 'link', color: '#8b5cf6' },
+    { id: 9, label: 'Video PiP', action: 'VIDEO_PIP', icon: 'airplay', color: '#ec4899' },
+    { id: 10, label: 'Geri Git', action: 'NAV_BACK', icon: 'arrow-left', color: '#6366f1' },
+    { id: 11, label: 'Sayfa Başı', action: 'SCROLL_TOP', icon: 'chevrons-up', color: '#06b6d4' },
+    { id: 12, label: 'Sayfa Sonu', action: 'SCROLL_BOTTOM', icon: 'chevrons-down', color: '#14b8a6' }
   ],
   blacklist: [
     'chrome://',
@@ -61,6 +96,26 @@ const ACTION_DEFINITIONS = {
   TAB_MUTE: { name: 'Sesi Kapat / Aç', category: 'Sekme', icon: 'volume-x', isBackground: true },
   TAB_CLOSE_OTHERS: { name: 'Diğer Sekmeleri Kapat', category: 'Sekme', icon: 'x-circle', isBackground: true },
   TAB_CLOSE_RIGHT: { name: 'Sağdaki Sekmeleri Kapat', category: 'Sekme', icon: 'arrow-right-circle', isBackground: true },
+
+  // Link Actions (Contextual)
+  LINK_OPEN_BG: { name: 'Linki Arka Planda Aç', category: 'Bağlantı (Link)', icon: 'external-link', isBackground: true, requiresLink: true },
+  LINK_OPEN_NEW_TAB: { name: 'Linki Yeni Sekmede Aç', category: 'Bağlantı (Link)', icon: 'external-link', isBackground: true, requiresLink: true },
+  LINK_OPEN_WINDOW: { name: 'Linki Yeni Pencerede Aç', category: 'Bağlantı (Link)', icon: 'layout', isBackground: true, requiresLink: true },
+  LINK_OPEN_INCOGNITO: { name: 'Linki Gizli Pencerede Aç', category: 'Bağlantı (Link)', icon: 'eye-off', isBackground: true, requiresLink: true },
+  LINK_COPY: { name: 'Link Adresini Kopyala', category: 'Bağlantı (Link)', icon: 'link', isBackground: false, requiresLink: true },
+
+  // Media & Video Actions (Contextual)
+  MEDIA_OPEN_BG: { name: 'Medyayı/Videoyu Arka Planda Aç', category: 'Medya & Video', icon: 'video', isBackground: true, requiresMedia: true },
+  MEDIA_OPEN_NEW_TAB: { name: 'Medyayı/Videoyu Yeni Sekmede Aç', category: 'Medya & Video', icon: 'film', isBackground: true, requiresMedia: true },
+  MEDIA_COPY_URL: { name: 'Medya/Video URL\'sini Kopyala', category: 'Medya & Video', icon: 'link', isBackground: false, requiresMedia: true },
+  VIDEO_PIP: { name: 'Resim İçinde Resim (PiP)', category: 'Medya & Video', icon: 'airplay', isBackground: false },
+  VIDEO_PLAY_PAUSE: { name: 'Videoyu Oynat / Duraklat', category: 'Medya & Video', icon: 'play-circle', isBackground: false },
+  VIDEO_MUTE: { name: 'Video Sesini Kapat / Aç', category: 'Medya & Video', icon: 'volume-x', isBackground: false },
+  VIDEO_FULLSCREEN: { name: 'Videoyu Tam Ekran Yap', category: 'Medya & Video', icon: 'maximize', isBackground: false },
+
+  // Radial Menu Page Navigation
+  RADIAL_PAGE_NEXT: { name: 'Sonraki Sayfaya Geç', category: 'Dairesel Menü', icon: 'chevron-right', isBackground: false },
+  RADIAL_PAGE_PREV: { name: 'Önceki Sayfaya Geç', category: 'Dairesel Menü', icon: 'chevron-left', isBackground: false },
 
   // Navigation & Page Actions (Content Script level)
   NAV_BACK: { name: 'Geri Git', category: 'Gezinme', icon: 'arrow-left', isBackground: false },
@@ -94,6 +149,14 @@ const SVG_ICONS = {
   'rotate-ccw': '<path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
   'copy': '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  'external-link': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+  'video': '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
+  'film': '<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>',
+  'airplay': '<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/>',
+  'play-circle': '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+  'layout': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
+  'eye-off': '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+  'alert-circle': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
   'pin': '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
   'volume-x': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
   'x-circle': '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',
@@ -111,22 +174,69 @@ function renderSvgIcon(iconName, size = 20, color = 'currentColor') {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 }
 
+async function copyTextToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    const dummy = document.createElement('textarea');
+    dummy.value = text;
+    dummy.style.position = 'fixed';
+    dummy.style.opacity = '0';
+    (document.body || document.documentElement).appendChild(dummy);
+    dummy.select();
+    const success = document.execCommand('copy');
+    dummy.remove();
+    return success;
+  }
+}
+
 /**
  * Execute action directly in content script or delegate to background
  */
-async function executeAction(actionKey) {
+async function executeAction(actionKey, contextData = {}, contextElements = {}) {
+  // Smart upgrade: If opening a new tab while cursor was on a link, open that link in background
+  if (actionKey === 'TAB_NEW' && contextData && contextData.linkUrl) {
+    actionKey = 'LINK_OPEN_BG';
+  }
+
   const def = ACTION_DEFINITIONS[actionKey];
   if (!def) {
     console.warn('[AMOVE] Bilinmeyen eylem:', actionKey);
     return;
   }
 
-  // Visual feedback toast
-  showActionToast(def.name, def.icon);
+  // Check link requirement
+  if (def.requiresLink && !contextData.linkUrl) {
+    showActionToast('İmleç altında bağlantı bulunamadı', 'alert-circle');
+    return;
+  }
 
+  // Check media requirement for direct media background open
+  if (def.requiresMedia && !contextData.mediaUrl) {
+    showActionToast('İmleç altında medya/video bulunamadı', 'alert-circle');
+    return;
+  }
+
+  // Background actions
   if (def.isBackground) {
+    if (actionKey === 'LINK_OPEN_BG') {
+      showActionToast('Bağlantı arka planda açıldı', 'external-link');
+    } else if (actionKey === 'MEDIA_OPEN_BG') {
+      showActionToast('Medya arka planda açıldı', 'video');
+    } else {
+      showActionToast(def.name, def.icon);
+    }
+
     try {
-      await chrome.runtime.sendMessage({ type: 'EXECUTE_ACTION', action: actionKey });
+      await chrome.runtime.sendMessage({
+        type: 'EXECUTE_ACTION',
+        action: actionKey,
+        contextData: {
+          linkUrl: contextData.linkUrl || null,
+          mediaUrl: contextData.mediaUrl || null
+        }
+      });
     } catch (e) {
       console.error('[AMOVE] Arka plan eylem hatası:', e);
     }
@@ -135,25 +245,113 @@ async function executeAction(actionKey) {
 
   // Client-side actions
   switch (actionKey) {
+    case 'LINK_COPY': {
+      if (contextData.linkUrl) {
+        await copyTextToClipboard(contextData.linkUrl);
+        showActionToast('Bağlantı adresi kopyalandı', 'link');
+      } else {
+        showActionToast('İmleç altında bağlantı bulunamadı', 'alert-circle');
+      }
+      break;
+    }
+    case 'MEDIA_COPY_URL': {
+      if (contextData.mediaUrl) {
+        await copyTextToClipboard(contextData.mediaUrl);
+        showActionToast('Medya bağlantısı kopyalandı', 'link');
+      } else {
+        showActionToast('İmleç altında medya/video bulunamadı', 'alert-circle');
+      }
+      break;
+    }
+    case 'VIDEO_PIP': {
+      const video = contextElements.videoElement || document.querySelector('video');
+      if (video) {
+        try {
+          if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+            showActionToast('PiP Kapatıldı', 'airplay');
+          } else {
+            await video.requestPictureInPicture();
+            showActionToast('Resim İçinde Resim (PiP)', 'airplay');
+          }
+        } catch (err) {
+          console.warn('[AMOVE] PiP hatası:', err);
+          showActionToast('PiP başlatılamadı', 'alert-circle');
+        }
+      } else {
+        showActionToast('Sayfada video bulunamadı', 'alert-circle');
+      }
+      break;
+    }
+    case 'VIDEO_PLAY_PAUSE': {
+      const video = contextElements.videoElement || document.querySelector('video');
+      if (video) {
+        if (video.paused) {
+          video.play().catch(() => {});
+          showActionToast('Video Oynatılıyor', 'play-circle');
+        } else {
+          video.pause();
+          showActionToast('Video Duraklatıldı', 'play-circle');
+        }
+      } else {
+        showActionToast('Sayfada video bulunamadı', 'alert-circle');
+      }
+      break;
+    }
+    case 'VIDEO_MUTE': {
+      const video = contextElements.videoElement || document.querySelector('video');
+      if (video) {
+        video.muted = !video.muted;
+        showActionToast(video.muted ? 'Video Sesi Kapatıldı' : 'Video Sesi Açıldı', 'volume-x');
+      } else {
+        showActionToast('Sayfada video bulunamadı', 'alert-circle');
+      }
+      break;
+    }
+    case 'VIDEO_FULLSCREEN': {
+      const video = contextElements.videoElement || document.querySelector('video');
+      if (video) {
+        if (!document.fullscreenElement) {
+          const req = video.requestFullscreen || video.webkitRequestFullscreen || video.mozRequestFullScreen;
+          if (req) {
+            req.call(video).catch(() => {});
+            showActionToast('Video Tam Ekran', 'maximize');
+          }
+        } else {
+          document.exitFullscreen().catch(() => {});
+          showActionToast('Tam Ekrandan Çıkıldı', 'maximize');
+        }
+      } else {
+        showActionToast('Sayfada video bulunamadı', 'alert-circle');
+      }
+      break;
+    }
     case 'NAV_BACK':
+      showActionToast(def.name, def.icon);
       window.history.back();
       break;
     case 'NAV_FORWARD':
+      showActionToast(def.name, def.icon);
       window.history.forward();
       break;
     case 'SCROLL_TOP':
+      showActionToast(def.name, def.icon);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       break;
     case 'SCROLL_BOTTOM':
+      showActionToast(def.name, def.icon);
       window.scrollTo({ top: document.body?.scrollHeight || document.documentElement.scrollHeight, behavior: 'smooth' });
       break;
     case 'SCROLL_PAGE_UP':
+      showActionToast(def.name, def.icon);
       window.scrollBy({ top: -window.innerHeight * 0.8, behavior: 'smooth' });
       break;
     case 'SCROLL_PAGE_DOWN':
+      showActionToast(def.name, def.icon);
       window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
       break;
     case 'FULLSCREEN':
+      showActionToast(def.name, def.icon);
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
@@ -161,42 +359,20 @@ async function executeAction(actionKey) {
       }
       break;
     case 'COPY_URL':
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-      } catch (err) {
-        const dummy = document.createElement('textarea');
-        dummy.value = window.location.href;
-        document.body.appendChild(dummy);
-        dummy.select();
-        document.execCommand('copy');
-        dummy.remove();
-      }
+      await copyTextToClipboard(window.location.href);
+      showActionToast('Sayfa URL\'si Kopyalandı', 'link');
       break;
     case 'COPY_TITLE':
-      try {
-        await navigator.clipboard.writeText(document.title);
-      } catch (err) {
-        const dummy = document.createElement('textarea');
-        dummy.value = document.title;
-        document.body.appendChild(dummy);
-        dummy.select();
-        document.execCommand('copy');
-        dummy.remove();
-      }
+      await copyTextToClipboard(document.title);
+      showActionToast('Sayfa Başlığı Kopyalandı', 'type');
       break;
     case 'COPY_SELECTION':
       const selection = window.getSelection()?.toString() || '';
       if (selection) {
-        try {
-          await navigator.clipboard.writeText(selection);
-        } catch (err) {
-          const dummy = document.createElement('textarea');
-          dummy.value = selection;
-          document.body.appendChild(dummy);
-          dummy.select();
-          document.execCommand('copy');
-          dummy.remove();
-        }
+        await copyTextToClipboard(selection);
+        showActionToast('Seçili Metin Kopyalandı', 'copy');
+      } else {
+        showActionToast('Seçili metin bulunamadı', 'alert-circle');
       }
       break;
   }

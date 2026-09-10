@@ -27,7 +27,7 @@
 
         <!-- Navigation -->
         <nav class="nav-list">
-          <button class="nav-btn" data-tab="tab-radial">
+          <button class="nav-btn active" data-tab="tab-radial">
             <span class="nav-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 12l7-7"/></svg>
             </span>
@@ -38,7 +38,7 @@
             <span class="nav-badge" id="badge-radial-count">8</span>
           </button>
 
-          <button class="nav-btn active" data-tab="tab-gestures">
+          <button class="nav-btn" data-tab="tab-gestures">
             <span class="nav-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
             </span>
@@ -111,7 +111,7 @@
 
       <div class="content-wrapper">
         <!-- TAB 1: Dairesel Menü -->
-        <section id="tab-radial" class="tab-pane">
+        <section id="tab-radial" class="tab-pane active">
           <!-- Top Controls Banner -->
           <div class="hero-card">
             <div class="hero-content">
@@ -121,9 +121,10 @@
             <div class="hero-actions">
               <div class="preset-pill-group">
                 <span class="pill-label">Hazır Şablonlar:</span>
-                <button class="pill-btn" data-preset="4">4 Dilim</button>
                 <button class="pill-btn" data-preset="6">6 Dilim</button>
-                <button class="pill-btn active" data-preset="8">8 Dilim (Önerilen)</button>
+                <button class="pill-btn" data-preset="8">8 Dilim</button>
+                <button class="pill-btn" data-preset="10">10 Dilim</button>
+                <button class="pill-btn active" data-preset="12">12 Dilim (Geniş)</button>
               </div>
               <button id="btn-add-radial-slice" class="btn btn-gradient">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -156,9 +157,32 @@
             <div class="card slices-manager-card">
               <div class="card-header">
                 <div class="header-info">
-                  <h3>Menü Dilimleri (<span id="slice-count-label">8</span>)</h3>
-                  <span class="subtext">Her dilim için etiket, eylem ve renk belirleyin</span>
+                  <h3>Menü Sayfaları & Dilimleri (<span id="slice-count-label">0</span>)</h3>
+                  <span class="subtext">Sayfalar oluşturun ve her sayfanın dilimlerini özelleştirin</span>
                 </div>
+                <button id="btn-add-page" class="btn btn-sm btn-secondary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Yeni Sayfa
+                </button>
+              </div>
+
+              <!-- Page Tabs Bar -->
+              <div class="radial-page-bar">
+                <div id="radial-page-tabs" class="radial-page-tabs">
+                  <!-- Dynamically populated page buttons -->
+                </div>
+              </div>
+
+              <!-- Active Page Meta Controls -->
+              <div class="active-page-meta-box">
+                <div class="page-name-field">
+                  <span class="page-meta-label">Sayfa Adı:</span>
+                  <input type="text" id="input-page-name" class="form-input form-input-sm" placeholder="Örn: Sekmeler veya Medya">
+                </div>
+                <button id="btn-delete-page" class="btn btn-sm btn-danger-outline" title="Bu Sayfayı Sil">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  Sayfayı Sil
+                </button>
               </div>
 
               <div id="radial-slices-list" class="modern-slices-container">
@@ -169,7 +193,7 @@
         </section>
 
         <!-- TAB 2: Çizim Jestleri -->
-        <section id="tab-gestures" class="tab-pane active">
+        <section id="tab-gestures" class="tab-pane">
           <div class="hero-card">
             <div class="hero-content">
               <h2>Vivaldi Tarzı Çizim Jestleri (Mouse Gestures)</h2>
@@ -351,6 +375,36 @@
                 <div class="slider-group">
                   <input type="range" id="setting-radial-radius" min="100" max="180" step="5" value="130">
                   <span id="val-radial-radius" class="slider-val">130 px</span>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Görsel Efektler & Animasyonlar</strong>
+                  <span>Açılışta ambient neon aura, dilim hover ışıması ve seçimde ripple şok dalgası.</span>
+                </div>
+                <label class="modern-toggle">
+                  <input type="checkbox" id="setting-radial-effects" checked>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="control-row">
+                <div class="control-info">
+                  <strong>Ses Efektleri (Samsung Smart Hub Stili)</strong>
+                  <span>Açılışta yükselen kristal melodi, dilimlerde tıkırtı, kapanışta zarif iniş melodisi ve eylem onay sesi.</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <button type="button" id="btn-test-sound" class="btn btn-sm btn-secondary" title="Samsung Smart Hub Açılış Sesini Dinle">
+                    🔊 Açılış
+                  </button>
+                  <button type="button" id="btn-test-sound-close" class="btn btn-sm btn-secondary" title="Samsung Smart Hub Kapanış Sesini Dinle">
+                    🔈 Kapanış
+                  </button>
+                  <label class="modern-toggle">
+                    <input type="checkbox" id="setting-radial-sound" checked>
+                    <span class="toggle-track"></span>
+                  </label>
                 </div>
               </div>
             </div>
