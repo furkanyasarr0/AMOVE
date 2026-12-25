@@ -19,28 +19,27 @@
 
 ## 📖 Genel Bakış
 
-**AMOVE**, web sayfalarında gezinirken elinizi klavyeye götürmeden fare hareketleriyle tüm tarayıcı komutlarını anında çalıştırmanızı sağlayan hafif, güçlü ve modern bir Chrome eklentisidir.
+**AMOVE**, fare jestleri ve dairesel menüyle sekme, gezinme, bağlantı ve medya komutlarını çalıştıran bir Chrome eklentisidir.
 
 ### ✨ Öne Çıkan Özellikler
 
 - ✏️ **Vivaldi / Opera Tarzı Çizim Jestleri (Mouse Gestures):**
-  - Sağ fare tuşuna basılı tutup kaydırarak yön okları ve canlı neon izi eşliğinde tarayıcı eylemlerini anında çalıştırın.
+  - Ctrl ile tetikleyici tuşu veya sol tuşu basılı tutup çizerek komut çalıştırın. Varsayılan tetikleyici sağ tuştur, ayarlardan orta tuşu seçebilirsiniz.
   - Canlı yön rozeti ve algılanan eylem adı imlecin yanında şık bir şekilde görünür.
 - 🎯 **Dairesel Kısayol Menüsü (Radial / Pie Menu):**
-  - Sağ fare tuşuna basılı tuttuğunuzda imlecinizin etrafında açılan pürüzsüz ve dairesel bir kısayol çarkı.
-  - Cam efekti (*Glassmorphism*), SVG ikonlar ve etiketlerle hızlı seçim.
-  - Dilim üzerine gelip fareyi bıraktığınızda atanmış eylem anında çalışır.
+  - Tetikleyici tuşa hareketsiz basılı tutunca menü açılır. Tekerlekle sayfayı değiştirin, dilimin üzerine gelip tuşu bırakın veya Escape ile iptal edin.
+  - Renkli dilimler, SVG ikonlar ve metin etiketleriyle hızlı seçim.
 - 🔗 **Bağlamsal Link & Video Kısayolları (Contextual Actions):**
   - İmleç bir linkin üzerindeyken: **Linki Arka Planda Aç**, **Yeni Sekmede Aç**, **Gizli Pencerede Aç**, **Link Adresini Kopyala**.
   - İmleç bir video/medyanın üzerindeyken: **Medyayı Arka Planda/Yeni Sekmede Aç**, **Resim İçinde Resim (PiP)**, **Oynat/Duraklat**, **Sesi Kapat/Aç**, **Tam Ekran**, **Medya URL'sini Kopyala**.
 - ⚡ **Üç Farklı Çalışma Modu:**
-  - **Hibrit Mod:** Fareyi kaydırırsanız jest çizimi, basılı tutarsanız dairesel menü açılır.
-  - **Yalnızca Çizim Jestleri:** Klasik Vivaldi jest deneyimi.
-  - **Yalnızca Dairesel Menü:** Radial menü deneyimi.
+  - **Hibrit Mod:** Ctrl ile sürüklemek jest, düz sürüklemek geçici işaretçi, hareketsiz basılı tutmak menüyü açar.
+  - **Yalnızca Çizim Jestleri:** Ctrl ile çizim jestleri çalışır.
+  - **Yalnızca Dairesel Menü:** Hareketsiz basılı tutunca menü açılır.
 - 🎨 **Gelişmiş Kontrol Paneli:**
   - Canlı çizim pedi ile fareyle çizerek yeni jestler oluşturma.
-  - Dairesel menü dilimlerini, renklerini ve ikonlarını özelleştirme.
-  - Hazır şablonlar (4, 6, 8 dilim), neon çizgi rengi/kalınlığı ve bekleme süresi (ms) ayarları.
+  - Dairesel menü sayfalarını, dilim etiketlerini, renklerini ve eylemlerini özelleştirme.
+  - Hazır şablonlar (6, 8, 10 dilim veya iki adet 8 dilimli sayfa), işaretçi rengi, çizgi kalınlığı ve menü açılma gecikmesi ayarları.
   - Yapılandırmaları JSON olarak dışa/içe aktarma (Profil yedekleme).
 
 ---
@@ -60,6 +59,7 @@
 | `UR` | `↑ →` | **Sonraki Sekme** | Sağındaki sekmeye geçer |
 | `RL` | `→ ←` | **Kapatılan Sekmeyi Aç** | Son kapatılan sekmeyi geri yükler |
 | `LR` | `← →` | **Sekmeyi Çoğalt** | Aktif sekmeyi çoğaltır |
+| `RD` | `→ ↓` | **Bağlantıyı Arka Planda Aç** | Jestin başladığı bağlantıyı yeni bir arka plan sekmesinde açar |
 
 ---
 
@@ -74,7 +74,7 @@
 4. Sağ üst köşedeki **"Geliştirici modu" (Developer mode)** anahtarını açın.
 5. Sol üstteki **"Paketlenmemiş öğe yükle" (Load unpacked)** butonuna tıklayın.
 6. Proje klasörünü seçin.
-7. Eklenti yüklendi! Herhangi bir web sitesinde (örn. Google, Wikipedia, GitHub) sağ fare tuşuyla hemen deneyebilirsiniz.
+7. Normal bir web sayfasında menü için sağ tuşa basılı tutun. Jest için Ctrl ve sağ tuşla sürükleyin.
 
 > [!NOTE]
 > Chrome güvenlik kuralları gereği, dahili `chrome://` sayfalarında (Ayarlar, Uzantılar vb.) eklentilerin çalışması tarayıcı tarafından engellenmektedir. Lütfen normal web sitelerinde test edin.
@@ -89,6 +89,7 @@ AMOVE/
 ├── background.js              # Service Worker (Sekme & Tarayıcı yönetimi)
 ├── content/
 │   ├── actions.js             # Eylem tanımları & istemci çalıştırıcısı
+│   ├── sound-effects.js       # Menü sesleri
 │   ├── gesture-canvas.js      # Vivaldi vektör çizim ve yön tanıma motoru
 │   ├── radial-menu.js         # Shadow DOM tabanlı dairesel menü bileşeni
 │   ├── content.js             # Olay koordinatörü (mousedown, move, up)
@@ -100,7 +101,8 @@ AMOVE/
 ├── options/
 │   ├── options.html           # Kapsamlı yönetim & ayarlar paneli
 │   ├── options.js             # Jest kaydedici, canlı önizleme & yedekleme
-│   └── options.css            # Glassmorphism kontrol paneli stilleri
+│   └── options.css            # Kontrol paneli stilleri
+├── shared/                    # Profil, yön tanıma, dilim geometrisi ve arayüz stilleri
 ├── icons/                     # 16px, 32px, 48px, 128px eklenti simgeleri
 ├── LICENSE                    # MIT Lisansı
 └── README.md                  # Proje dökümantasyonu

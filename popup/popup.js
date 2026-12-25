@@ -1,55 +1,54 @@
-/**
- * AMOVE - Popup Script
- */
-
 document.addEventListener('DOMContentLoaded', async () => {
-  const toggleEnabled = document.getElementById('toggle-enabled');
-  const toggleTrail = document.getElementById('toggle-trail');
-  const selectTrigger = document.getElementById('select-trigger');
-  const modeRadios = document.querySelectorAll('input[name="app-mode"]');
-  const btnOpenOptions = document.getElementById('btn-open-options');
+  const enabled = document.getElementById('toggle-enabled');
+  const status = document.getElementById('enabled-label');
+  const trigger = document.getElementById('select-trigger');
+  const modes = document.querySelectorAll('input[name="app-mode"]');
+  const modeHint = document.getElementById('mode-hint');
+  const error = document.getElementById('popup-error');
+  const hints = {
+    hybrid: 'Ctrl ile jest çiz. Menü için tuşa basılı tut.',
+    gesture_only: 'Komut çalıştırmak için Ctrl ile fareyi sürükle.',
+    radial_only: 'Tuşa basılı tut, seçtiğin dilimde bırak.'
+  };
 
-  // Load config
-  const config = await chrome.storage.sync.get(null);
+  async function syncControls() {
+    const config = AMOVESettings.normalize(await chrome.storage.sync.get(null));
+    enabled.checked = config.enabled;
+    status.textContent = config.enabled ? 'Etkin' : 'Kapalı';
+    trigger.value = String(config.triggerButton);
+    modes.forEach(mode => { mode.checked = mode.value === config.mode; });
+    modeHint.textContent = hints[config.mode];
+  }
 
-  if (toggleEnabled) toggleEnabled.checked = config.enabled !== false;
-  if (toggleTrail) toggleTrail.checked = config.gestureShowArrow !== false;
-  if (selectTrigger) selectTrigger.value = String(config.triggerButton ?? 2);
+  async function save(update) {
+    error.hidden = true;
+    try {
+      await chrome.storage.sync.set(update);
+      await syncControls();
+    } catch {
+      error.textContent = 'Ayar kaydedilemedi.';
+      error.hidden = false;
+      await syncControls().catch(() => {});
+    }
+  }
 
-  const currentMode = config.mode || 'hybrid';
-  modeRadios.forEach(radio => {
-    radio.checked = radio.value === currentMode;
-  });
+  try {
+    await syncControls();
+  } catch {
+    error.textContent = 'Ayarlar okunamadı.';
+    error.hidden = false;
+  }
 
-  // Save changes
-  toggleEnabled?.addEventListener('change', async (e) => {
-    await chrome.storage.sync.set({ enabled: e.target.checked });
-  });
-
-  toggleTrail?.addEventListener('change', async (e) => {
-    await chrome.storage.sync.set({ gestureShowArrow: e.target.checked });
-  });
-
-  selectTrigger?.addEventListener('change', async (e) => {
-    await chrome.storage.sync.set({ triggerButton: parseInt(e.target.value, 10) });
-  });
-
-  modeRadios.forEach(radio => {
-    radio.addEventListener('change', async (e) => {
-      if (e.target.checked) {
-        const mode = e.target.value;
-        const gestureEnabled = mode === 'hybrid' || mode === 'gesture_only';
-        const radialEnabled = mode === 'hybrid' || mode === 'radial_only';
-        await chrome.storage.sync.set({ mode, gestureEnabled, radialEnabled });
-      }
+  enabled.addEventListener('change', () => save({ enabled: enabled.checked }));
+  trigger.addEventListener('change', () => save({ triggerButton: Number(trigger.value) }));
+  modes.forEach(mode => {
+    mode.addEventListener('change', () => {
+      if (!mode.checked) return;
+      modeHint.textContent = hints[mode.value];
+      save(AMOVESettings.settingsForMode(mode.value));
     });
   });
-
-  btnOpenOptions?.addEventListener('click', () => {
-    if (chrome.runtime.openOptionsPage) {
-      chrome.runtime.openOptionsPage();
-    } else {
-      window.open(chrome.runtime.getURL('options/options.html'));
-    }
+  document.getElementById('btn-open-options').addEventListener('click', () => {
+    chrome.runtime.openOptionsPage();
   });
 });

@@ -21,13 +21,13 @@ AMOVE, web tarayıcınızda gezinirken fare hareketleriyle tüm tarayıcı komut
 ### ✨ Öne Çıkan Özellikler
 
 - ✏️ **Vivaldi / Opera Tarzı Fare Çizim Jestleri (Mouse Gestures):**
-  - Sağ fare tuşuna basılı tutup kaydırarak yön okları ve canlı görsel iz eşliğinde eylemleri anında tetikleyin.
+  - Ctrl ile tetikleyici fare tuşunu veya sol tuşu basılı tutup çizerek eylem çalıştırın.
   - Canlı yön rozeti ve algılanan eylem adı imlecin yanında şık bir şekilde gösterilir.
   - Örnek: `←` (Geri), `→` (İleri), `↓→` (Sekmeyi Kapat), `↓` (Yeni Sekme), `↑↓` (Yenile), `↑` (Sayfa Başına Git).
 
 - 🎯 **Dairesel Kısayol Menüsü (Radial / Pie Menu):**
-  - Sağ fare tuşuna basılı tuttuğunuzda imlecinizin etrafında açılan pürüzsüz ve dairesel bir kısayol çarkı.
-  - Cam efekti (Glassmorphism), renkli SVG ikonlar ve etiketlerle hızlı seçim.
+  - Tetikleyici fare tuşuna hareketsiz basılı tutunca imlecin etrafında açılan kısayol menüsü.
+  - Renkli dilimler, SVG ikonlar ve metin etiketleriyle hızlı seçim.
   - Dilim üzerine gelip fareyi bıraktığınızda atanmış eylem anında çalışır.
 
 - 🔗 **Bağlamsal Link & Video Kısayolları (Contextual Actions):**
@@ -35,13 +35,13 @@ AMOVE, web tarayıcınızda gezinirken fare hareketleriyle tüm tarayıcı komut
   - İmleç bir video veya medya üzerindeyken medyayı yeni sekmede/arka planda açma, PiP (Resim içinde resim) moduna alma, duraklatma/oynatma, sessize alma ve medya linkini kopyalama.
 
 - ⚙️ **Üç Farklı Çalışma Modu:**
-  - **Hibrit Mod:** Fareyi kaydırırsanız jest çizimi, hareketsiz basılı tutarsanız dairesel menü açılır.
-  - **Yalnızca Çizim Jestleri:** Klasik Vivaldi jest deneyimi.
+  - **Hibrit Mod:** Ctrl ile sürükleme komut çalıştırır, düz sürükleme geçici işaretçi çizer, hareketsiz basılı tutma menüyü açar.
+  - **Yalnızca Çizim Jestleri:** Ctrl ile çizim jestleri çalışır.
   - **Yalnızca Dairesel Menü:** Pie menu deneyimi.
 
 - 🎨 **Gelişmiş Özelleştirme:**
   - Kendi jestlerinizi canlı çizim pedi üzerinden kolayca tanımlayın ve istediğiniz eyleme atayın.
-  - Dairesel menü dilimlerini, renklerini ve ikonlarını istediğiniz gibi düzenleyin.
+  - Dairesel menü sayfalarını, dilim etiketlerini, renklerini ve eylemlerini düzenleyin.
   - Çizgi rengi, kalınlığı, açılma gecikmesi ve tetikleyici fare tuşunu (Sağ tık / Tekerlek tık) ayarlayın.
   - Profilinizi JSON olarak dışa/içe aktarın.
 

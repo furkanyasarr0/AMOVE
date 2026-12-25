@@ -22,9 +22,8 @@ desktop.ini
 *.sln
 *.sw?
 
-# Markdown
-rules.md
-GEMINI.md
+# Local assistant notes
+/claude.md
 
 # Extension Build & Packaged Archives
 *.crx

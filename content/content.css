@@ -1,124 +1,110 @@
-/* AMOVE - Content Script Stylesheet */
-
-/* Gesture Drawing Canvas */
 #amove-gesture-canvas {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
+  inset: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   z-index: 2147483645 !important;
+  display: none !important;
   pointer-events: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: none !important;
+  border: 0 !important;
   background: transparent !important;
+  filter: none !important;
 }
 
-/* Gesture Live Tooltip */
+#amove-gesture-tooltip, #amove-toast-host {
+  --amove-stage: #14251e;
+  --amove-edge: #607c6d;
+  --amove-light: #f1f7ef;
+  --amove-muted: #bdcec0;
+  --amove-lime: #dcf493;
+  box-sizing: border-box !important;
+  font: 13px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  color: var(--amove-light) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
 #amove-gesture-tooltip {
   position: fixed !important;
   z-index: 2147483646 !important;
-  pointer-events: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 4px !important;
-  padding: 8px 14px !important;
-  border-radius: 10px !important;
-  background: rgba(15, 23, 42, 0.88) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.2) !important;
-  color: #ffffff !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  opacity: 0 !important;
-  transform: scale(0.92) translate3d(0, 0, 0) !important;
-  transition: opacity 0.12s ease, transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-  user-select: none !important;
-  white-space: nowrap !important;
-}
-
-#amove-gesture-tooltip.amove-visible {
-  opacity: 1 !important;
-  transform: scale(1) translate3d(0, 0, 0) !important;
-}
-
-.amove-tooltip-arrows {
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  color: #818cf8 !important;
-  letter-spacing: 3px !important;
-  text-shadow: 0 0 10px rgba(129, 140, 248, 0.6) !important;
-}
-
-.amove-tooltip-action {
-  display: flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-}
-
-.amove-tooltip-action.amove-matched {
-  color: #34d399 !important;
-}
-
-.amove-tooltip-action.amove-unmatched {
-  color: #94a3b8 !important;
-}
-
-/* Action Execution Toast (Bottom Center / Floating Feedback) */
-#amove-toast-host {
-  position: fixed !important;
-  bottom: 30px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  z-index: 2147483647 !important;
-  pointer-events: none !important;
-  display: flex !important;
-  flex-direction: column !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
   align-items: center !important;
   gap: 8px !important;
-}
-
-.amove-action-toast {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  padding: 10px 18px !important;
-  background: rgba(15, 23, 42, 0.92) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(99, 102, 241, 0.4) !important;
-  border-radius: 9999px !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.3) !important;
-  color: #ffffff !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
+  max-width: min(226px, calc(100vw - 20px)) !important;
+  padding: 6px 9px !important;
+  border: 1px solid var(--amove-edge) !important;
+  border-radius: 9px !important;
+  background: var(--amove-stage) !important;
+  box-shadow: 0 5px 20px #101b1555 !important;
   opacity: 0 !important;
-  transform: translateY(12px) scale(0.95) !important;
-  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transition: opacity .12s ease !important;
 }
-
-.amove-action-toast.amove-toast-visible {
-  opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
+#amove-gesture-tooltip.amove-visible { opacity: 1 !important; }
+#amove-gesture-tooltip .amove-tooltip-arrows {
+  overflow: hidden !important;
+  max-width: 86px !important;
+  padding: 2px 5px !important;
+  border-radius: 4px !important;
+  background: #2a4536 !important;
+  color: var(--amove-lime) !important;
+  font: 680 14px/1.2 "Segoe UI", system-ui, sans-serif !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
+#amove-gesture-tooltip .amove-tooltip-action { display: flex !important; min-width: 0 !important; align-items: center !important; gap: 5px !important; font-weight: 660 !important; }
+#amove-gesture-tooltip .amove-tooltip-action span:first-child:empty { display: none !important; }
+#amove-gesture-tooltip .amove-tooltip-action span:last-child { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+#amove-gesture-tooltip .amove-tooltip-action svg { display: block !important; }
+#amove-gesture-tooltip .amove-unmatched { color: var(--amove-muted) !important; }
 
-.amove-toast-icon {
+#amove-toast-host {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  bottom: 28px !important;
+  left: 50% !important;
+  width: max-content !important;
+  max-width: calc(100vw - 28px) !important;
+  display: grid !important;
+  justify-items: center !important;
+  gap: 7px !important;
+  transform: translateX(-50%) !important;
+}
+#amove-toast-host .amove-action-toast {
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  background: #4f46e5 !important;
-  color: #ffffff !important;
-  width: 26px !important;
-  height: 26px !important;
-  border-radius: 50% !important;
+  gap: 9px !important;
+  box-sizing: border-box !important;
+  max-width: min(400px, calc(100vw - 28px)) !important;
+  padding: 7px 12px 7px 7px !important;
+  border: 1px solid var(--amove-edge) !important;
+  border-radius: 10px !important;
+  background: var(--amove-stage) !important;
+  color: var(--amove-light) !important;
+  font: 670 13px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  box-shadow: 0 6px 25px #101b1565 !important;
+  opacity: 0 !important;
+  transform: translateY(5px) !important;
+  transition: transform .16s ease, opacity .16s ease !important;
 }
+#amove-toast-host .amove-toast-visible { opacity: 1 !important; transform: translateY(0) !important; }
+#amove-toast-host .amove-toast-icon {
+  display: grid !important;
+  width: 28px !important;
+  height: 28px !important;
+  flex: none !important;
+  place-items: center !important;
+  border-radius: 6px !important;
+  background: #2a4536 !important;
+  color: var(--amove-lime) !important;
+}
+#amove-toast-host .amove-action-toast[data-tone="error"] .amove-toast-icon { background: #532f31 !important; color: #ffaca8 !important; }
+#amove-toast-host .amove-toast-text { overflow-wrap: anywhere !important; }
 
-.amove-toast-text {
-  color: #f8fafc !important;
-  letter-spacing: 0.2px !important;
+@media (prefers-reduced-motion: reduce) {
+  #amove-gesture-tooltip, #amove-toast-host .amove-action-toast { transition-duration: .001ms !important; }
 }

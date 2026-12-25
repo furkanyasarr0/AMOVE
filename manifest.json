@@ -40,7 +40,11 @@
         "<all_urls>"
       ],
       "js": [
+        "shared/settings.js",
+        "shared/gesture-pattern.js",
+        "shared/radial-layout.js",
         "content/actions.js",
+        "content/sound-effects.js",
         "content/gesture-canvas.js",
         "content/radial-menu.js",
         "content/content.js"
